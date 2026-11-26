@@ -12,6 +12,7 @@
 
 - **Public GitHub Repository (MIT):** `https://github.com/AndreyJackKali/qore-sentinel`
 - **Live Interactive Dashboard (GitHub Pages):** `https://andreyjackkali.github.io/qore-sentinel/`
+- **70-Second HD Demo Video (1280×720 H.264 MP4, 24fps, ≤3 min limit):** `https://andreyjackkali.github.io/qore-sentinel/demo.mp4` (poster: `docs/demo-poster.png`)
 - **2-Minute Judge Brief:** `https://andreyjackkali.github.io/qore-sentinel/judge-brief.html`
 - **Cover Image (1200×675 PNG, 16:9):** `docs/cover-1200x675.png` (ready to upload directly on project form)
 - **AI-Native Documentation:** `https://github.com/AndreyJackKali/qore-sentinel/blob/main/AI_USAGE.md`
@@ -87,9 +88,7 @@ Because `build.qorechain.io` and `dashboard.qorechain.io/faucet` require interac
        --rpc-url https://evm-testnet.qore.host --broadcast
      ```
    - Add the deployed contract address & tx hash to your project page + `README.md` (Ship Weeks automatically scans runtime bytecode for `0x...0a01` & `0x...0a02` and marks "First contract with a PQC check"!).
-4. **Record a <= 3-Minute Demo Video (Required by Rules):**
-   - **0:00–0:30:** Open `https://andreyjackkali.github.io/qore-sentinel/` — show live Diana block height (`chainId 9800`) and click **"Verify ML-DSA-87 Live on Diana 0x0a01"** (shows real valid=true + 1-bit tamper=false).
-   - **0:30–1:15:** Show **Q-Day Drill & Policy Firewall Simulator** — trigger `Normal Invoice (1.5 QOR)` (approved), `High Value (3.5 QOR)` (requires ML-DSA-87), and `Q-Day ECDSA Leak Attack` (BLOCKED by `0x...0a01`).
-   - **1:15–2:00:** Show `MsgOpenEVMWindow` and `AbstractAccount` `[MsgUpdateSpendingRules, MsgRegisterAuthenticator]` payloads + live Diana Account Quantum Scanner.
-   - **2:00–2:45:** Run `npm run demo` and `npm run test:contracts` in terminal showing 15/15 Forge tests (incl. 256 fuzz runs) + live `0x...0a01` precompile verification.
+4. **70-Second HD Demo Video (READY — Satisfies ≤3-Minute Rule):**
+   - **Direct Hosted URL:** `https://andreyjackkali.github.io/qore-sentinel/demo.mp4` (also embedded on `index.html` and `judge-brief.html` with `docs/demo-poster.png`).
+   - Covers: Title Hero + ML-DSA-87 specs (0:00–0:07), Live Diana RPC telemetry + real `0x...0a01 pqcVerify` verified call & SDK vectors (0:07–0:22), Interactive Q-Day ECDSA Leak Threat Drill + Guardian PQ Recovery + `0x...0a02` Quantum Readiness Scanner (0:22–0:39), Fresh Terminal Proof (`15/15` Foundry incl. 256 fuzz runs + `9/9` Live Vitest on Diana Chain ID 9800) (0:39–0:56), and Judge Brief + Outro CTA (0:56–1:10).
 5. **Create Project on `build.qorechain.io`, Install QoreChain Build GitHub App, Upload `docs/cover-1200x675.png`, Link Repo + Video + `qor1...` Address, and Tick `AI-Native`!**

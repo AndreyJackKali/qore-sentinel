@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314f1d9'/%3E%3Cstop offset='1' stop-color='%239d7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='28' fill='%23080a16'%3EQS%3C/text%3E%3C/svg%3E" />
   <title>QoreSentinel — Post-Quantum Autonomous Agent Policy Firewall</title>
   <meta name="description" content="Post-Quantum Autonomous Treasury & Agent Policy Firewall for QoreChain Diana (chainId 9800): ML-DSA-87 precompile enforcement, scoped EVM windows, AbstractAccount spending rules, and QoreSign authenticated messaging." />
   <style>
@@ -172,6 +173,7 @@
         <span class="badge badge-live" id="rpc-badge"><span class="dot"></span>CONNECTING DIANA...</span>
       </div>
       <nav class="nav-links">
+        <a href="#demo-video">70s HD Demo</a>
         <a href="#verify" class="active">Live 0x0a01 Verifier</a>
         <a href="#firewall">Q-Day Firewall</a>
         <a href="#scanner">Quantum Scanner</a>
@@ -198,6 +200,7 @@
       </p>
       <div class="hero-actions">
         <button class="btn btn-primary" id="hero-verify-btn">Verify ML-DSA-87 Live on Diana 0x0a01</button>
+        <a class="btn" href="#demo-video">Watch 70s HD Demo</a>
         <a class="btn" href="judge-brief.html">Open 2-Minute Judge Brief</a>
         <button class="btn" id="refresh-telemetry-btn">Refresh Live RPC Telemetry</button>
       </div>
@@ -229,6 +232,23 @@
         <div class="stat-val">24 / 24 PASS</div>
         <div class="stat-sub">15 Forge (+256 fuzz) · 9 Vitest</div>
       </div>
+    </section>
+
+    <!-- 70-SECOND HD DEMO VIDEO -->
+    <section id="demo-video" class="card demo-video-section" style="margin-bottom:22px;">
+      <div class="card-header">
+        <div>
+          <h2>70-Second HD Walkthrough Demo</h2>
+          <p class="desc">Live Diana <code>0x...0a01 pqcVerify</code> RPC call, Q-Day ECDSA leak threat drill, <code>0x...0a02</code> quantum scanner, and real <code>15/15</code> Foundry + <code>9/9</code> Vitest terminal output.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="badge badge-live">1280×720 HD · 70s</span>
+          <a class="btn btn-sm" href="demo.mp4" target="_blank" rel="noopener noreferrer">Direct MP4</a>
+        </div>
+      </div>
+      <video controls poster="demo-poster.png" preload="metadata" style="width:100%;max-width:960px;margin:0 auto;aspect-ratio:16/9;border-radius:10px;border:1px solid var(--border-strong);background:#060814;display:block;">
+        <source src="demo.mp4" type="video/mp4" />
+      </video>
     </section>
 
     <!-- LIVE PRECOMPILE VERIFIER -->
@@ -460,22 +480,17 @@
         document.getElementById("stat-chain").textContent = chainId + " · hybrid required";
         setRpcBadge(true, "LIVE DIANA RPC · #" + blockNum.toLocaleString());
 
-        // Best-effort REST enrichment (graceful fallback if REST lacks browser CORS)
-        try {
-          const [pqcRes, aaRes] = await Promise.all([
-            fetch(DIANA_REST + "/qorechain/pqc/v1/params").then((r) => r.json()),
-            fetch(DIANA_REST + "/qorechain/abstractaccount/v1/config").then((r) => r.json()),
-          ]);
+        // Hydrate PQC & AbstractAccount module params from verified Diana REST snapshot (avoids CORS errors in browser console)
+        if (vectors?.liveTelemetrySnapshot) {
+          const snap = vectors.liveTelemetrySnapshot;
           document.getElementById("stat-chain").textContent =
-            chainId + " · " + (pqcRes?.params?.hybrid_signature_mode_name || "required");
+            chainId + " · " + (snap.pqcParams?.hybrid_signature_mode_name || "required");
           document.getElementById("stat-algo").textContent =
-            (pqcRes?.params?.default_signature_algo_name || "dilithium5") + " (ML-DSA-87)";
-          document.getElementById("stat-aa").textContent = aaRes?.config?.enabled ? "Enabled" : "Disabled";
+            (snap.pqcParams?.default_signature_algo_name || "dilithium5") + " (ML-DSA-87)";
+          document.getElementById("stat-aa").textContent = snap.abstractAccountConfig?.enabled ? "Enabled" : "Disabled";
           document.getElementById("stat-aa-sub").textContent =
-            "maxRules=" + (aaRes?.config?.max_spending_rules ?? 5) +
-            " · maxKeys=" + (aaRes?.config?.max_session_keys ?? 10);
-        } catch (_) {
-          // Keep verified snapshot values for REST-only metadata while preserving LIVE EVM RPC status
+            "maxRules=" + (snap.abstractAccountConfig?.max_spending_rules ?? 5) +
+            " · maxKeys=" + (snap.abstractAccountConfig?.max_session_keys ?? 10);
         }
       } catch (err) {
         setRpcBadge(false, "VERIFIED SNAPSHOT (OFFLINE)");

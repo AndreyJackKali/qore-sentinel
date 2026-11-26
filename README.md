@@ -6,6 +6,7 @@ Built for **Build Before Q-Day: The QoreChain Developer Fest**
 - **Primary Category:** `Post-Quantum AI Agents`  
 - **Special Awards:** `Best AI-Native Build` (see [`AI_USAGE.md`](./AI_USAGE.md)) · `Top-Quality Awards`  
 - **Live Interactive Dashboard:** https://andreyjackkali.github.io/qore-sentinel/  
+- **70-Second HD Demo Video (1280×720 MP4):** https://andreyjackkali.github.io/qore-sentinel/demo.mp4  
 - **2-Minute Judge Brief:** https://andreyjackkali.github.io/qore-sentinel/judge-brief.html  
 - **License:** MIT ([`LICENSE`](./LICENSE))
 
