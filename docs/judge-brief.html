@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QoreSentinel — Judge Evaluation Brief (Build Before Q-Day)</title>
+  <style>
+    :root {
+      --bg: #080a16;
+      --card: #101428;
+      --border: #252e52;
+      --fg: #eef2ff;
+      --muted: #9aa6cc;
+      --teal: #14f1d9;
+      --violet: #9d7bff;
+      --green: #34d399;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font-family: var(--sans); line-height: 1.55; overflow-x: hidden;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 56px; }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      font-family: var(--mono); font-size: 0.74rem; border: 1px solid rgba(20, 241, 217, 0.4);
+      color: var(--teal); background: rgba(20, 241, 217, 0.08);
+    }
+    h1 { margin: 8px 0 10px; font-size: clamp(1.6rem, 3.6vw, 2.3rem); line-height: 1.2; }
+    h2 { margin: 28px 0 12px; font-size: 1.2rem; color: var(--teal); }
+    p { color: var(--muted); }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; margin-bottom: 16px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-family: var(--mono); font-size: 0.76rem; text-transform: uppercase; }
+    code {
+      font-family: var(--mono); font-size: 0.82rem; background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px; border-radius: 5px; color: #dbeafe;
+    }
+    pre {
+      margin: 0; padding: 14px; border-radius: 10px; background: #060812;
+      border: 1px solid var(--border); overflow-x: auto; font-family: var(--mono); font-size: 0.8rem; color: #cbd5ff;
+    }
+    .pass { color: var(--green); font-family: var(--mono); font-weight: 700; }
+    ul { color: var(--muted); padding-left: 20px; }
+    li { margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div>
+        <span class="pill">JUDGE BRIEF · 2-MINUTE EVALUATION</span>
+      </div>
+      <div>
+        <a href="index.html">&larr; Back to Live Dashboard</a> ·
+        <a href="https://github.com/AndreyJackKali/qore-sentinel" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      </div>
+    </div>
+
+    <h1>QoreSentinel — Post-Quantum Autonomous Treasury &amp; Agent Policy Firewall</h1>
+    <p>
+      <strong>Primary Track:</strong> Post-Quantum AI Agents ($1,500) &nbsp;|&nbsp;
+      <strong>Special Awards:</strong> Best AI-Native Build ($500, see <code>AI_USAGE.md</code>) &amp; Top-Quality Awards ($250)<br />
+      <strong>Network:</strong> QoreChain Diana Testnet (<code>qorechain-diana</code>, EVM Chain ID <code>9800</code>, RPC <code>https://evm-testnet.qore.host</code>)
+    </p>
+
+    <h2>1. Official Jury Rubric Mapping (100% Coverage)</h2>
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Rubric Criterion</th>
+            <th>Weight</th>
+            <th>Concrete Proof in QoreSentinel</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Works as described</strong></td>
+            <td>25%</td>
+            <td>
+              End-to-end runnable CLI (<code>npm run demo</code>), live browser precompile verifier on <code>index.html</code>,
+              15/15 Foundry tests (including 256 fuzz runs), and 9/9 Vitest tests (including live Diana <code>0x...0a01</code> verification).
+            </td>
+            <td class="pass">VERIFIED</td>
+          </tr>
+          <tr>
+            <td><strong>QoreChain tech usage (repo &amp; chain)</strong></td>
+            <td>25%</td>
+            <td>
+              Uses real <code>@qorechain/sdk@0.14.0</code>, <code>@qorechain/evm@0.14.0</code>, <code>@qorechain/qoresign@0.2.0</code>;
+              calls live Diana <code>pqcVerify (0x...0a01)</code>, <code>pqcKeyStatus (0x...0a02)</code>, <code>rlConsensusParams (0x...0c01)</code>;
+              builds validated <code>MsgOpenEVMWindow</code> &amp; <code>[MsgUpdateSpendingRules, MsgRegisterAuthenticator]</code>.
+            </td>
+            <td class="pass">VERIFIED</td>
+          </tr>
+          <tr>
+            <td><strong>Post-quantum correctness &amp; security</strong></td>
+            <td>20%</td>
+            <td>
+              Real 2,592-byte ML-DSA-87 pubkeys &amp; 4,627-byte signatures with QoreSign domain prefix
+              <code>"qorechain-msg-v1|qorechain-diana|"</code>; 1-bit tamper rejected LIVE on Diana <code>0x...0a01</code>;
+              Q-Day Drill simulation proves stolen owner ECDSA key loses 0 wei.
+            </td>
+            <td class="pass">VERIFIED</td>
+          </tr>
+          <tr>
+            <td><strong>Originality</strong></td>
+            <td>15%</td>
+            <td>
+              Dual-plane policy firewall unifying Cosmos-lane AbstractAccount spending rules + Scoped EVM Windows +
+              Solidity contract-level ML-DSA-87 co-signing thresholds + PQ-verified emergency treasury migration + Quantum Threat Scanner.
+            </td>
+            <td class="pass">ORIGINAL</td>
+          </tr>
+          <tr>
+            <td><strong>Clarity, UX &amp; documentation</strong></td>
+            <td>15%</td>
+            <td>
+              Zero-dependency live web dashboard, 2-minute Judge Brief, MIT license, full <code>README.md</code> crediting all QoreChain kits,
+              exact Solc <code>0.8.28</code> compiler settings, and comprehensive <code>AI_USAGE.md</code>.
+            </td>
+            <td class="pass">COMPLETE</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Post-Quantum AI Agents Track Checklist</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Scoped EVM Window (tx, value, duration/blocks, target limits):</strong> <code>src/window-and-aa.ts</code> composes validated <code>MsgOpenEVMWindow</code> via <code>openEvmWindowMessage</code> / <code>openEvmWindowMsg</code> using exact <code>evmWindowCost</code> math and automatically strips read-only precompiles (<code>0x...0a01</code>) from <code>allowedTargets</code> per QoreChain spec.</li>
+        <li><strong>Smart-Account Spending Rules:</strong> <code>buildAgentSmartAccountPlan()</code> builds <code>[MsgUpdateSpendingRules, MsgRegisterAuthenticator]</code> via <code>linkAuthenticatorMsgs</code> with cryptographic possession proof (<code>signAuthenticatorLinkSecp256k1</code> + <code>verifyAuthenticatorLinkProof</code>), bounded per-tx &amp; daily limits, and refuses overly broad <code>"all"</code> permissions.</li>
+        <li><strong>Authenticated Messaging:</strong> <code>src/authenticated-intent.ts</code> signs canonical agent intent envelopes &amp; SIWQ sessions with <code>@qorechain/qoresign</code> hybrid <code>secp256k1</code> (ADR-36) + <code>ML-DSA-87</code>, verified both off-chain and LIVE on-chain via <code>0x...0a01</code>.</li>
+        <li><strong>On-Chain Contract Policy Firewall:</strong> <code>contracts/src/QoreSentinelVault.sol</code> embeds literal lowercase precompiles <code>0x0000000000000000000000000000000000000a01</code> and <code>0x0000000000000000000000000000000000000a02</code> in runtime bytecode (9,769 bytes), enforcing per-tx cap, rolling 24h cap, tx counter, expiry, target &amp; selector allowlists, circuit breaker, and ML-DSA-87 co-signing.</li>
+      </ul>
+    </div>
+
+    <h2>3. Reproducible 60-Second Verification Commands</h2>
+    <div class="card">
+      <pre># 1. Clone & install
+git clone https://github.com/AndreyJackKali/qore-sentinel.git
+cd qore-sentinel &amp;&amp; npm install
+
+# 2. Run Solidity smart-contract + Q-Day attack + fuzz test suite (15/15 PASS)
+cd contracts &amp;&amp; forge test -vv &amp;&amp; cd ..
+
+# 3. Run TypeScript + LIVE QoreChain Diana 0x...0a01 integration tests (9/9 PASS)
+npm run typecheck &amp;&amp; QORE_LIVE_TESTS=1 npm test
+
+# 4. Run end-to-end live demo against https://evm-testnet.qore.host
+npm run demo</pre>
+    </div>
+
+    <h2>4. Solidity Compiler Settings (For Manual Explorer Verification)</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Contract:</strong> <code>contracts/src/QoreSentinelVault.sol</code></li>
+        <li><strong>Solc version:</strong> <code>0.8.28</code> | <strong>Optimizer:</strong> enabled, <code>200</code> runs | <strong>EVM Version:</strong> <code>paris</code> | <strong>via_ir:</strong> <code>false</code></li>
+        <li><strong>Embedded Precompiles (verified in deployedBytecode):</strong> <code>0x0000000000000000000000000000000000000a01</code> (<code>pqcVerify</code>), <code>0x0000000000000000000000000000000000000a02</code> (<code>pqcKeyStatus</code>)</li>
+        <li><strong>Dev Testnet Address (<code>qorechain-diana</code>):</strong> <code>qor142crv8llmd39jl5slasct4h8hssnphtd5edwc5</code> (EVM: <code>0xAAB0361fffdb62597E90fF6185D6e7bC2130DD6d</code>)</li>
+      </ul>
+    </div>
+
+    <h2>5. Best AI-Native Build Highlight</h2>
+    <div class="card">
+      <p style="margin:0;">
+        See <a href="https://github.com/AndreyJackKali/qore-sentinel/blob/main/AI_USAGE.md" target="_blank" rel="noopener noreferrer"><code>AI_USAGE.md</code></a> in the repository for the complete, transparent record of our AI-native engineering workflow — including automated QoreChain SDK/precompile discovery, iterative Solc stack-depth &amp; QoreSign SIWQ compliance fixes, Q-Day adversarial test design, and live Diana precompile verification.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

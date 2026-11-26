@@ -1,0 +1,27 @@
+{
+  "name": "qore-sentinel",
+  "version": "1.0.0",
+  "description": "Post-Quantum Autonomous Treasury & Agent Policy Firewall for QoreChain Diana (ML-DSA-87, Scoped EVM Windows, AbstractAccount Spending Rules, Authenticated Messaging)",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "QORE_LIVE_TESTS=1 vitest run",
+    "demo": "tsx src/cli.ts",
+    "generate-vectors": "tsx src/generate-vectors.ts",
+    "test:contracts": "cd contracts && forge test -vv"
+  },
+  "dependencies": {
+    "@qorechain/evm": "0.14.0",
+    "@qorechain/qoresign": "0.2.0",
+    "@qorechain/sdk": "0.14.0",
+    "viem": "^2.38.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

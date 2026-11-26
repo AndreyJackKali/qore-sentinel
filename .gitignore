@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+*.log
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+secrets/
+*.key
+*.pem
+.DS_Store
